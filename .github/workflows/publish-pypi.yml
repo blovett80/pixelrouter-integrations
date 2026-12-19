@@ -1,0 +1,40 @@
+name: Publish verified Python wheels
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to publish
+        type: choice
+        required: true
+        options: [both, pipecat, qwen]
+permissions: {}
+concurrency: publish-pypi
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'blovett80/pixelrouter-integrations'
+    environment: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      # No checkout or package code runs in the job that can publish to PyPI.
+      - name: Download verified wheels from the public release
+        env:
+          PACKAGE: ${{ inputs.package }}
+        run: |
+          set -euo pipefail
+          mkdir dist
+          cd dist
+          verify() {
+            curl --fail --silent --show-error --location --proto '=https' \
+              "https://github.com/blovett80/pixelrouter-integrations/releases/download/v0.1.0/$1" -o "$1"
+            printf '%s  %s\n' "$2" "$1" | sha256sum --check
+          }
+          if [[ "$PACKAGE" == both || "$PACKAGE" == pipecat ]]; then
+            verify pixelrouter_pipecat-0.1.0-py3-none-any.whl 82b7925d69e49aabf3a683e9849378e3552b7509ae83bc45db9fba90d90b3df6
+          fi
+          if [[ "$PACKAGE" == both || "$PACKAGE" == qwen ]]; then
+            verify pixelrouter_qwen-0.1.0-py3-none-any.whl 980cb1763978435654d888ce258af5e6a9a854f47a6e2ef379ae92553f712f5a
+          fi
+          test -f "$(find . -name '*.whl' -print -quit)"
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
