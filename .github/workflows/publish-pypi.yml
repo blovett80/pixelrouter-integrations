@@ -12,7 +12,11 @@ concurrency: publish-pypi
 jobs:
   publish:
     if: github.ref == 'refs/heads/main' && github.repository == 'blovett80/pixelrouter-integrations'
-    environment: pypi
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(inputs.package == 'both' && '["pipecat","qwen"]' || format('["{0}"]', inputs.package)) }}
+    environment: ${{ matrix.package == 'qwen' && 'pypi-qwen' || 'pypi' }}
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -20,7 +24,7 @@ jobs:
       # No checkout or package code runs in the job that can publish to PyPI.
       - name: Download verified wheels from the public release
         env:
-          PACKAGE: ${{ inputs.package }}
+          PACKAGE: ${{ matrix.package }}
         run: |
           set -euo pipefail
           mkdir dist
@@ -30,10 +34,10 @@ jobs:
               "https://github.com/blovett80/pixelrouter-integrations/releases/download/$3/$1" -o "$1"
             printf '%s  %s\n' "$2" "$1" | sha256sum --check
           }
-          if [[ "$PACKAGE" == both || "$PACKAGE" == pipecat ]]; then
+          if [[ "$PACKAGE" == pipecat ]]; then
             verify pixelrouter_pipecat-0.1.0-py3-none-any.whl 82b7925d69e49aabf3a683e9849378e3552b7509ae83bc45db9fba90d90b3df6 v0.1.0
           fi
-          if [[ "$PACKAGE" == both || "$PACKAGE" == qwen ]]; then
+          if [[ "$PACKAGE" == qwen ]]; then
             verify pixelrouter_qwen-0.1.1-py3-none-any.whl be293c51a48480ce683a194cd09687afb49992b8860e3c7969f5d75a202a6cf4 v0.1.1
           fi
           test -f "$(find . -name '*.whl' -print -quit)"
