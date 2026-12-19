@@ -1,0 +1,35 @@
+{
+  "name": "clawx-pixelrouter",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "index.mjs",
+  "openclaw": {
+    "extensions": [
+      "./index.mjs"
+    ]
+  },
+  "peerDependencies": {
+    "openclaw": "*"
+  },
+  "files": [
+    "index.mjs",
+    "client.mjs",
+    "openclaw.plugin.json",
+    "test.mjs"
+  ],
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blovett80/pixelrouter-integrations.git",
+    "directory": "clawx"
+  },
+  "description": "Pixel Router text-to-image for ClawX / OpenClaw",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "homepage": "https://github.com/blovett80/pixelrouter-integrations/tree/main/clawx",
+  "author": "BLOVE INC"
+}

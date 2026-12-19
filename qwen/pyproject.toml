@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pixelrouter-qwen"
+version = "0.1.0"
+description = "Pixel Router image generation for qwen"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [{name = "BLOVE INC"}]
+readme = "README.md"
+dependencies = ["qwen-agent>=0.0.34,<1"]
+
+[project.urls]
+Repository = "https://github.com/blovett80/pixelrouter-integrations"
+Homepage = "https://github.com/blovett80/pixelrouter-integrations/tree/main/qwen"
+
+[tool.setuptools]
+packages = ["pixelrouter_qwen"]

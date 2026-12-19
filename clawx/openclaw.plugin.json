@@ -1,0 +1,20 @@
+{
+  "id": "clawx-pixelrouter",
+  "name": "Pixel Router",
+  "description": "Text-to-image with a server-configured key and budget.",
+  "version": "0.1.0",
+  "entry": "index.mjs",
+  "enabledByDefault": false,
+  "contracts": { "imageGenerationProviders": ["pixelrouter"] },
+  "imageGenerationProviderMetadata": {
+    "pixelrouter": {
+      "capabilities": ["image"],
+      "defaultModels": { "image": "auto" }
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

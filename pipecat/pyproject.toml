@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pixelrouter-pipecat"
+version = "0.1.0"
+description = "Pixel Router image generation for pipecat"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [{name = "BLOVE INC"}]
+readme = "README.md"
+dependencies = ["pipecat-ai>=1.19,<2", "Pillow>=10"]
+
+[project.urls]
+Repository = "https://github.com/blovett80/pixelrouter-integrations"
+Homepage = "https://github.com/blovett80/pixelrouter-integrations/tree/main/pipecat"
+
+[tool.setuptools]
+packages = ["pixelrouter_pipecat"]
