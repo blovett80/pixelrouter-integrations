@@ -2,18 +2,20 @@
 
 Generate a single image from a text prompt in Pipecat, LangChain.js, Qwen-Agent or the OpenClaw gateway used by ClawX. Choose Auto or supply a Pixel Router model ID where supported. These independent adapters are maintained by Pixel Router.
 
+[Browse the integration guides](https://pixelrouter.ai/integrations) to copy setup instructions for your coding agent or run the examples yourself.
+
 ## Get started
 
-1. Create a **sandbox** key in the [Pixel Router dashboard](https://pixelrouter.ai/dashboard?tab=keys).
+1. Create a **sandbox** key in the [Pixel Router dashboard](https://pixelrouter.ai/dashboard?mode=sandbox&tab=keys) and [add simulated funds](https://pixelrouter.ai/dashboard?mode=sandbox&tab=credits).
 2. Set `PIXELROUTER_API_KEY` in the server or gateway environment. Keep it out of client code and tool arguments.
 3. Choose one integration below. Follow its guide for a first call with the saved sandbox sample.
 
 | Integration | What you receive | Package |
 | --- | --- | --- |
 | [Pipecat](pipecat/README.md) | RGB image frame | [Download](https://github.com/blovett80/pixelrouter-integrations/releases/download/v0.1.0/pixelrouter_pipecat-0.1.0-py3-none-any.whl) |
-| [LangChain.js](langchain/README.md) | Temporary URL and job ID | [Download](https://github.com/blovett80/pixelrouter-integrations/releases/download/v0.1.0/langchain-pixelrouter-images-0.1.0.tgz) |
-| [Qwen-Agent](qwen/README.md) | Local image file | [Download](https://github.com/blovett80/pixelrouter-integrations/releases/download/v0.1.0/pixelrouter_qwen-0.1.0-py3-none-any.whl) |
-| [ClawX / OpenClaw](clawx/README.md) | Image buffer | [Download](https://github.com/blovett80/pixelrouter-integrations/releases/download/v0.1.0/clawx-pixelrouter-0.1.0.tgz) |
+| [LangChain.js](langchain/README.md) | Temporary URL and job ID | [npm · langchain-pixelrouter-images](https://www.npmjs.com/package/langchain-pixelrouter-images/v/0.1.0) |
+| [Qwen-Agent](qwen/README.md) | Local image file | [Download](https://github.com/blovett80/pixelrouter-integrations/releases/download/v0.1.1/pixelrouter_qwen-0.1.1-py3-none-any.whl) |
+| [ClawX / OpenClaw](clawx/README.md) | Image buffer | [npm · clawx-pixelrouter](https://www.npmjs.com/package/clawx-pixelrouter/v/0.1.0) |
 
 ## Live generation
 
