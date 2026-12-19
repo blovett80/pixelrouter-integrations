@@ -2,7 +2,7 @@
 
 [Installation guide and example](https://pixelrouter.ai/integrations/pipecat)
 
-With Python 3.11+, run `python -m pip install https://github.com/blovett80/pixelrouter-integrations/releases/download/v0.1.0/pixelrouter_pipecat-0.1.0-py3-none-any.whl` or clone [the repository](https://github.com/blovett80/pixelrouter-integrations) and run `python -m pip install .` here. Install pytest for the pipeline example and tests. From this folder run `python example.py` to produce a new PNG in the current directory.
+With Python 3.11+, run `python -m pip install pixelrouter-pipecat==0.1.0` or clone [the repository](https://github.com/blovett80/pixelrouter-integrations) and run `python -m pip install .` here. Install pytest for the pipeline example and tests. From this folder run `python example.py` to produce a new PNG in the current directory.
 
 Insert PixelRouterImageService(model="auto", aspect_ratio="16:9") between a prompt source and an image consumer in your Pipecat pipeline. It emits a URLImageRawFrame containing RGB bytes or an ErrorFrame. Send one final, intentional TextFrame per image. Avoid connecting streaming text fragments directly to the service.
 
@@ -18,4 +18,4 @@ The prompt goes to Pixel Router and may reach an upstream provider. Keep keys ou
 
 Built by Pixel Router for independent testing. This integration is unaffiliated with the host project. Contact support@pixelrouter.ai.
 
-[Download the example](https://github.com/blovett80/pixelrouter-integrations/raw/refs/tags/v0.1.0/pipecat/example.py) if you installed only the wheel.
+[Download the example](https://github.com/blovett80/pixelrouter-integrations/raw/refs/tags/v0.1.0/pipecat/example.py) if you installed from PyPI.

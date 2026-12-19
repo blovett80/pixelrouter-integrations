@@ -2,7 +2,7 @@
 
 [Installation guide and example](https://pixelrouter.ai/integrations/qwen)
 
-With Python 3.11+, run `python -m pip install https://github.com/blovett80/pixelrouter-integrations/releases/download/v0.1.1/pixelrouter_qwen-0.1.1-py3-none-any.whl` or clone [the repository](https://github.com/blovett80/pixelrouter-integrations) and run `python -m pip install .` here. Run `python example.py` from this folder. The tool writes a unique file under images/ and returns a ContentItem pointing to it.
+With Python 3.11+, run `python -m pip install pixelrouter-qwen==0.1.1` or clone [the repository](https://github.com/blovett80/pixelrouter-integrations) and run `python -m pip install .` here. Run `python example.py` from this folder. The tool writes a unique file under images/ and returns a ContentItem pointing to it.
 
 Import pixelrouter_qwen before constructing your Assistant, then include "pixelrouter_image" in function_list. The agent supplies only a prompt. The host can configure model, aspect_ratio and output_dir when constructing the tool directly. Give the process a private writable directory.
 
@@ -18,4 +18,4 @@ The prompt goes to Pixel Router and may reach an upstream provider. Keep keys ou
 
 Built by Pixel Router for independent testing. This integration is unaffiliated with the host project. Contact support@pixelrouter.ai.
 
-[Download the example](https://github.com/blovett80/pixelrouter-integrations/raw/refs/tags/v0.1.1/qwen/example.py) if you installed only the wheel.
+[Download the example](https://github.com/blovett80/pixelrouter-integrations/raw/refs/tags/v0.1.1/qwen/example.py) if you installed from PyPI.

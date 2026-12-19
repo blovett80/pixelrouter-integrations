@@ -12,9 +12,9 @@ Generate a single image from a text prompt in Pipecat, LangChain.js, Qwen-Agent 
 
 | Integration | What you receive | Package |
 | --- | --- | --- |
-| [Pipecat](pipecat/README.md) | RGB image frame | [Download](https://github.com/blovett80/pixelrouter-integrations/releases/download/v0.1.0/pixelrouter_pipecat-0.1.0-py3-none-any.whl) |
+| [Pipecat](pipecat/README.md) | RGB image frame | [PyPI · pixelrouter-pipecat](https://pypi.org/project/pixelrouter-pipecat/0.1.0/) |
 | [LangChain.js](langchain/README.md) | Temporary URL and job ID | [npm · langchain-pixelrouter-images](https://www.npmjs.com/package/langchain-pixelrouter-images/v/0.1.0) |
-| [Qwen-Agent](qwen/README.md) | Local image file | [Download](https://github.com/blovett80/pixelrouter-integrations/releases/download/v0.1.1/pixelrouter_qwen-0.1.1-py3-none-any.whl) |
+| [Qwen-Agent](qwen/README.md) | Local image file | [PyPI · pixelrouter-qwen](https://pypi.org/project/pixelrouter-qwen/0.1.1/) |
 | [ClawX / OpenClaw](clawx/README.md) | Image buffer | [npm · clawx-pixelrouter](https://www.npmjs.com/package/clawx-pixelrouter/v/0.1.0) |
 
 ## Live generation
